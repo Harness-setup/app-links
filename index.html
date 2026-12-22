@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opening app…</title>
-<style>body{font-family:-apple-system,system-ui,sans-serif;padding:40px 24px;color:#1a1a1a;background:#f7f7f7}a{color:#1a1a1a}</style>
+<style>body{font-family:-apple-system,system-ui,sans-serif;padding:40px 24px;color:#1a1a1a;background:#f7f7f7}a{color:#1a1a1a;font-size:20px}</style>
 </head>
 <body>
 <p id="msg">Opening app…</p>
-<p><a id="link" href="#">Tap here if it doesn't open</a></p>
+<p><a id="link" href="#">Open app</a></p>
 <script>
 var apps = {
   skyward: "com.skyward.mobileaccess://",
@@ -23,8 +23,9 @@ if (q.get("app") === "fantastical" && q.get("date")) {
   target = "fantastical2://show?date=" + encodeURIComponent(q.get("date"));
 }
 if (target) {
-  document.getElementById("link").href = target;
-  location.href = target;
+  var link = document.getElementById("link");
+  link.href = target;
+  link.click();
 } else {
   document.getElementById("msg").textContent = "Unknown app.";
   document.getElementById("link").style.display = "none";
