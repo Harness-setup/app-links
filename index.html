@@ -4,31 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opening app…</title>
-<style>body{font-family:-apple-system,system-ui,sans-serif;padding:40px 24px;color:#1a1a1a;background:#f7f7f7}a{color:#1a1a1a;font-size:20px}</style>
+<style>
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,system-ui,sans-serif;color:#1a1a1a;background:#f7f7f7}
+a{display:flex;height:100%;align-items:center;justify-content:center;text-decoration:none;color:#1a1a1a;font-size:28px;font-weight:600}
+</style>
 </head>
 <body>
-<p id="msg">Opening app…</p>
-<p><a id="link" href="#">Open app</a></p>
+<a id="link" href="#">Open app</a>
 <script>
 var apps = {
-  skyward: "com.skyward.mobileaccess://",
-  fantastical: "fantastical2://",
-  health: "x-apple-health://summary",
-  canvas: "canvas-student://lwsd414.instructure.com/",
-  todoist: "todoist://today"
+  skyward: ["com.skyward.mobileaccess://", "Open Skyward"],
+  fantastical: ["fantastical2://", "Open Fantastical"],
+  health: ["x-apple-health://summary", "Open Health"],
+  canvas: ["canvas-student://lwsd414.instructure.com/", "Open Canvas"],
+  todoist: ["todoist://today", "Open Todoist"]
 };
 var q = new URLSearchParams(location.search);
-var target = apps[q.get("app")] || "";
-if (q.get("app") === "fantastical" && q.get("date")) {
-  target = "fantastical2://show?date=" + encodeURIComponent(q.get("date"));
-}
-if (target) {
+var entry = apps[q.get("app")];
+if (entry) {
+  var target = entry[0];
+  if (q.get("app") === "fantastical" && q.get("date")) {
+    target = "fantastical2://show?date=" + encodeURIComponent(q.get("date"));
+  }
   var link = document.getElementById("link");
   link.href = target;
+  link.textContent = entry[1];
   link.click();
 } else {
-  document.getElementById("msg").textContent = "Unknown app.";
-  document.getElementById("link").style.display = "none";
+  document.getElementById("link").textContent = "Unknown app.";
 }
 </script>
 </body>
