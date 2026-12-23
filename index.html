@@ -18,7 +18,9 @@ var apps = {
   fantastical: ["fantastical2://", "Open Fantastical"],
   health: ["x-apple-health://summary", "Open Health"],
   canvas: ["canvas-student://lwsd414.instructure.com/", "Open Canvas"],
-  todoist: ["todoist://today", "Open Todoist"]
+  todoist: ["todoist://today", "Open Todoist"],
+  "log-water": ["shortcuts://run-shortcut?name=Log%20Water", "Log Water"],
+  "snap-meal": ["shortcuts://run-shortcut?name=Snap%20Meal", "Snap Meal"]
 };
 var q = new URLSearchParams(location.search);
 var entry = apps[q.get("app")];
