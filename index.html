@@ -32,6 +32,10 @@ if (entry) {
   var link = document.getElementById("link");
   link.href = target;
   link.textContent = entry[1];
+  link.addEventListener("click", function () {
+    link.textContent = "Opening…";
+    setTimeout(function () { history.back(); }, 1200);
+  });
   link.click();
 } else {
   document.getElementById("link").textContent = "Unknown app.";
