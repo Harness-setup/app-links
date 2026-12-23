@@ -34,7 +34,12 @@ if (entry) {
   link.textContent = entry[1];
   link.addEventListener("click", function () {
     link.textContent = "Opening…";
-    setTimeout(function () { history.back(); }, 1200);
+    var went = false;
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) went = true;
+      if (!document.hidden && went) history.back();
+    });
+    setTimeout(function () { history.back(); }, 2500);
   });
   link.click();
 } else {
