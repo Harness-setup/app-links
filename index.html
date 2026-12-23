@@ -19,8 +19,8 @@ var apps = {
   health: ["x-apple-health://summary", "Open Health"],
   canvas: ["canvas-student://lwsd414.instructure.com/", "Open Canvas"],
   todoist: ["todoist://today", "Open Todoist"],
-  "log-water": ["shortcuts://run-shortcut?name=Log%20Water", "Log Water"],
-  "snap-meal": ["shortcuts://run-shortcut?name=Snap%20Meal", "Snap Meal"]
+  "log-water": ["shortcuts://x-callback-url/run-shortcut?name=Log%20Water&x-success=muse%3A%2F%2F&x-cancel=muse%3A%2F%2F&x-error=muse%3A%2F%2F", "Log Water"],
+  "snap-meal": ["shortcuts://x-callback-url/run-shortcut?name=Snap%20Meal&x-success=muse%3A%2F%2F&x-cancel=muse%3A%2F%2F&x-error=muse%3A%2F%2F", "Snap Meal"]
 };
 var q = new URLSearchParams(location.search);
 var entry = apps[q.get("app")];
@@ -39,7 +39,7 @@ if (entry) {
       if (document.hidden) went = true;
       if (!document.hidden && went) history.back();
     });
-    setTimeout(function () { history.back(); }, 2500);
+    setTimeout(function () { window.close(); history.back(); }, 600);
   });
   link.click();
 } else {
